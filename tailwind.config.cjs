@@ -8,7 +8,16 @@ const config = {
 
 	plugins: [require('daisyui')],
 	daisyui: {
-		themes: ['light']
+		themes: [
+			{
+				light: {
+					...require('daisyui/src/theming/themes')['light']
+				},
+				dark: {
+					...require('daisyui/src/theming/themes')['sunset']
+				}
+			}
+		]
 	}
 };
 
