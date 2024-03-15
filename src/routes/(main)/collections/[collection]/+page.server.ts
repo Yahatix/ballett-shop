@@ -11,8 +11,6 @@ export async function load({ params, url }) {
 		};
 	}
 
-	console.log('params.collection', params.collection);
-
 	const collection = bilder.filter((bild) => bild.keywords.includes(params.collection));
 
 	return {

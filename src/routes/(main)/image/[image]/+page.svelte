@@ -2,22 +2,22 @@
 	import { Variant, cart, priceMap } from '$lib/stores/cart.svelte';
 
 	const { data } = $props();
-	const { bild } = data;
+	const { image } = data;
 
 	let selectedVariant = $state<Variant>(Variant.Digital);
 	let quantity = $state(1);
 
 	const addToCart = () => {
-		cart.addItem({ id: bild.name, variant: selectedVariant, quantity });
+		cart.addItem({ id: image.name, variant: selectedVariant, quantity });
 	};
 </script>
 
 <div class="flex flex-row justify-between gap-8">
 	<div class="relative w-1/2">
-		<img src="/images/{bild.name}.jpg" alt="" />
+		<img src="/images/{image.name}.jpg" alt="" style={`view-transition-name: ${image.name}`}/>
 	</div>
 	<div class="w-1/2 flex flex-col gap-4">
-		<h1 class="text-4xl font-bold">{bild.name}</h1>
+		<h1 class="text-4xl font-bold">{image.name}</h1>
 		<div class="text-xl">{priceMap[selectedVariant].default} €</div>
 		<div class="join">
 			{#each Object.values(Variant) as variant}
