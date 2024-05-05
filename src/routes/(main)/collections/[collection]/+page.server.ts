@@ -11,7 +11,9 @@ export async function load({ params, url }) {
 		};
 	}
 
-	const collection = bilder.filter((bild) => bild.keywords.includes(params.collection));
+	const collection = bilder.filter((bild) =>
+		bild.keywords.includes(params.collection.replaceAll('_', ' '))
+	);
 
 	return {
 		bilderTotal: collection.length,

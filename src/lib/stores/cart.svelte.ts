@@ -5,7 +5,7 @@ export enum Variant {
 	Druck_L = 'druck 20x30'
 }
 
-interface CartItem {
+export interface CartItem {
 	id: string;
 	quantity: number;
 	variant: Variant;
@@ -18,12 +18,12 @@ export const priceMap = {
 		'>20': 2
 	},
 	'druck 10x15': {
-		default: 2,
+		default: 4,
 		'>10': 1.5,
 		'>20': 1
 	},
 	'druck 13x19': {
-		default: 3,
+		default: 4.5,
 		'>10': 2.5,
 		'>20': 2
 	},
@@ -54,7 +54,12 @@ class Cart {
 		localStorage.setItem('cart', JSON.stringify(cart.items));
 	}
 	addItem(item: CartItem) {
-		this.items.push(item);
+		let cartItem = this.items.find((i) => i.id == item.id && item.variant == i.variant);
+		if (cartItem) {
+			cartItem.quantity = cartItem.quantity + 1;
+		} else {
+			this.items.push(item);
+		}
 		this.updateLocalStorage();
 	}
 	removeItem(id: string) {

@@ -38,21 +38,6 @@
 		</menu>
 	</div>
 	<div class="navbar-end">
-		<!-- <button class="btn btn-ghost btn-circle">
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				class="h-5 w-5"
-				fill="none"
-				viewBox="0 0 24 24"
-				stroke="currentColor"
-				><path
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					stroke-width="2"
-					d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-				/></svg
-			>
-		</button> -->
 		<div class="dropdown dropdown-end">
 			<button class="btn btn-ghost btn-circle">
 				<div class="indicator">
@@ -72,12 +57,14 @@
 					<span class="badge badge-sm indicator-item">{cart.totalItems}</span>
 				</div>
 			</button>
-			<div class="mt-3 z-[1] card card-compact dropdown-content w-52 bg-base-100 shadow border border-gray-500">
+			<div
+				class="mt-3 z-10 card card-compact dropdown-content w-52 bg-base-100 shadow border border-gray-500"
+			>
 				<div class="card-body">
-					<span class="font-bold text-lg">{cart.totalItems} Items</span>
-					<span class="text-info">Subtotal: {cart.subtotal}</span>
+					<span class="font-bold text-lg">{cart.totalItems} Bilder</span>
+					<span class="text-info">Gesamt: {cart.subtotal}€</span>
 					<div class="card-actions">
-						<a href="/cart" class="btn btn-primary btn-block">View cart</a>
+						<a href="/cart" class="btn btn-primary btn-block">Zum Warenkorb</a>
 					</div>
 				</div>
 			</div>

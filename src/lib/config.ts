@@ -44,11 +44,3 @@ export const keywords = new Map([
 	['50 Sonstiges', ['50 Sonstiges', '/images/image.jpg']],
 	['Schwarzweiß', ['Schwarzweiß', '/images/image.jpg']]
 ]);
-
-
-export const variants = [
-    "druck 10x15",
-    "druck 13x19",
-    "druck 20x30",
-    "digital"
-] as const
